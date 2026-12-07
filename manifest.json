@@ -1,16 +1,25 @@
 {
   "manifest_version": 3,
-  "name": "Remove Disabled Attributes",
-  "version": "1.0",
+  "name": "Enable All",
+  "version": "2.0",
   "description": "Removes the 'disabled' attribute from all elements on the page.",
   "action": {
-    "default_title": "Click to enable all elements"
+    "default_title": "Enable all elements"
   },
   "permissions": [
     "scripting",
     "activeTab"
   ],
-  "background": {
-    "service_worker": "background.js"
-  }
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "enable.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
 }
